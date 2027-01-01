@@ -45,7 +45,7 @@ router.delete("/:id", authMiddleware, deleteKnowledge);
 
 router.post(
 
-    "/upload-pdf",
+    "/upload/pdf",
 
     authMiddleware,
 
@@ -61,7 +61,7 @@ router.post(
 
 router.post(
 
-    "/upload-csv",
+    "/upload/csv",
 
     authMiddleware,
 

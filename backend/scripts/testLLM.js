@@ -57,7 +57,7 @@ ${question}
 `
             }
         ];
-
+        console.log("LLM Provider:", process.env.LLM_PROVIDER);
         const answer = await generateAnswer(messages);
 
         console.log("Question:", question);
