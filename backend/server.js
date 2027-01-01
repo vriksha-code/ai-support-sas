@@ -153,6 +153,20 @@ app.get("/", (req, res) => {
     res.send("AI Customer Support SaaS");
 });
 
+app.get("/health", (req, res) => {
+
+    const connected =
+        mongoose.connection.readyState === 1;
+
+    return res.status(connected ? 200 : 503).json({
+
+        status: connected ? "healthy" : "unavailable",
+
+        database: connected ? "connected" : "disconnected"
+
+    });
+
+});
 // API routes
 app.use("/api", authRoutes);
 app.use("/api/companies", companyRoutes);
